@@ -146,6 +146,14 @@
       ROOT.style.setProperty(f.cssVar, value + (f.unit || ""));
       updateStepReadout(f, value);
     });
+    updateSpacingClass();
+  }
+
+  function updateSpacingClass() {
+    var changed = STEP_FEATURES.some(function (f) {
+      return /-spacing$/.test(f.id) && typeof state[f.id] === "number" && state[f.id] !== f.base;
+    });
+    ROOT.classList.toggle("ght-a11y-spacing", changed);
   }
 
   var stepReadoutEls = {};
@@ -172,6 +180,7 @@
     state[feature.id] = next;
     ROOT.style.setProperty(feature.cssVar, next + (feature.unit || ""));
     updateStepReadout(feature, next);
+    updateSpacingClass();
     saveState();
     return next;
   }
@@ -183,6 +192,7 @@
       ROOT.style.setProperty(f.cssVar, f.base + (f.unit || ""));
       updateStepReadout(f, f.base);
     });
+    updateSpacingClass();
     saveState();
     stopSpeaking();
   }

@@ -18,8 +18,9 @@ html {
   font-size: calc(100% * var(--ght-a11y-font-scale));
 }
 
-html body,
-html body * {
+/* Only while a visitor has changed a spacing setting, so host-site typography is untouched by default. */
+html.ght-a11y-spacing body,
+html.ght-a11y-spacing body * {
   line-height: calc(1.4 * var(--ght-a11y-line-spacing)) !important;
   word-spacing: var(--ght-a11y-word-spacing) !important;
   letter-spacing: var(--ght-a11y-letter-spacing) !important;
